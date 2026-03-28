@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAB 2 - ICT122 HTML Tags</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #21262d;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --accent3: #f78166;
+      --accent4: #d2a8ff;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --tag-color: #79c0ff;
+      --attr-color: #ffab70;
+      --string-color: #a5d6ff;
+      --comment-color: #8b949e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-badge {
+      background: var(--accent);
+      color: #0d1117;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    header span {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    /* INTRO */
+    .intro {
+      background: linear-gradient(135deg, #1c2a3a, #1a1f2e);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 40px;
+    }
+    .intro h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+    .intro p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* TAG CARD */
+    .tag-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 32px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tag-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .card-header h3 {
+      font-family: 'Fira Code', monospace;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .card-header .tag-desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-left: auto;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* color variants */
+    .c1 .card-num { background: rgba(88,166,255,0.15); color: var(--accent); }
+    .c1 .card-header h3 { color: var(--accent); }
+    .c2 .card-num { background: rgba(63,185,80,0.15); color: var(--accent2); }
+    .c2 .card-header h3 { color: var(--accent2); }
+    .c3 .card-num { background: rgba(247,129,102,0.15); color: var(--accent3); }
+    .c3 .card-header h3 { color: var(--accent3); }
+    .c4 .card-num { background: rgba(210,168,255,0.15); color: var(--accent4); }
+    .c4 .card-header h3 { color: var(--accent4); }
+    .c5 .card-num { background: rgba(139,148,158,0.15); color: var(--text-muted); }
+    .c5 .card-header h3 { color: var(--text-muted); }
+
+    .card-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* PURPOSE */
+    .purpose {
+      background: var(--surface2);
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+    .purpose .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .purpose p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .purpose strong {
+      color: var(--accent);
+    }
+
+    /* CODE BLOCK */
+    .code-block {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .code-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+    }
+    .code-top span {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'Fira Code', monospace;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    pre {
+      padding: 18px 20px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13.5px;
+      line-height: 1.8;
+      overflow-x: auto;
+      color: var(--text);
+    }
+    .ht { color: var(--tag-color); }         /* tag */
+    .ha { color: var(--attr-color); }        /* attr */
+    .hs { color: var(--string-color); }      /* string */
+    .hc { color: var(--comment-color); font-style: italic; } /* comment */
+    .hv { color: #e6edf3; }                  /* value/text */
+
+    /* OUTPUT BOX */
+    .output-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .output-top {
+      background: var(--surface2);
+      padding: 8px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      font-family: 'Fira Code', monospace;
+    }
+    .output-content {
+      padding: 18px 22px;
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: 'Sarabun', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .output-content a { color: #0066cc; }
+    .output-content i { font-style: italic; }
+    .output-content p { margin-bottom: 12px; }
+    .output-content p:last-child { margin-bottom: 0; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 16px 20px; }
+      .container { padding: 32px 16px; }
+      .card-body { padding: 18px 18px; }
+      .card-header { padding: 16px 18px; }
+      .card-header .tag-desc { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="header-badge">ICT122</span>
+  <h1>LAB 2 — HTML Tags</h1>
+  <span style="margin-left:auto">5 tags</span>
+</header>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <h2>📘 บทเรียน HTML Tags พื้นฐาน</h2>
+    <p>ในแลปนี้จะเรียนรู้การใช้งาน HTML Tags ที่สำคัญ 5 ชนิด ได้แก่ การจัดย่อหน้า, การสร้างลิงก์, การขึ้นบรรทัดใหม่, การทำตัวเอียง และการเขียน Comment ในโค้ด</p>
+  </div>
+
+  <!-- CARD 1: <p> -->
+  <div class="tag-card c1">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <h3>&lt;p&gt;</h3>
+      <span class="tag-desc">Paragraph Tag</span>
+    </div>
+    <div class="card-body">
+      <div class="purpose">
+        <div class="label">หน้าที่</div>
+        <p>ใช้สำหรับกำหนดข้อความให้เป็น <strong>"ย่อหน้า"</strong> (Paragraph) โดยเบราว์เซอร์จะเว้นระยะห่าง (Margin) ระหว่างย่อหน้าให้อัตโนมัติ เพื่อให้เนื้อหาอ่านง่ายขึ้น</p>
+      </div>
+      <div class="code-block">
+        <div class="code-top">
+          <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+          <span>AS2.html</span>
+        </div>
+        <pre><span class="ht">&lt;body&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="hv">นี่คือข้อความในย่อหน้าแรก</span><span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="hv">นี่คือข้อความในย่อหน้าที่สอง</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/body&gt;</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-top">▶ ผลลัพธ์ที่แสดงในเบราว์เซอร์</div>
+        <div class="output-content">
+          <p>นี่คือข้อความในย่อหน้าแรก</p>
+          <p>นี่คือข้อความในย่อหน้าที่สอง</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2: <a> -->
+  <div class="tag-card c2">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <h3>&lt;a href="..."&gt;</h3>
+      <span class="tag-desc">Anchor Tag</span>
+    </div>
+    <div class="card-body">
+      <div class="purpose">
+        <div class="label">หน้าที่</div>
+        <p>ใช้สำหรับสร้าง <strong>"จุดเชื่อมโยง"</strong> (Hyperlink) เพื่อคลิกไปยังหน้าเว็บไซต์อื่น ไฟล์ หรือตำแหน่งต่างๆ ในหน้าเว็บ</p>
+      </div>
+      <div class="code-block">
+        <div class="code-top">
+          <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+          <span>AS2.html</span>
+        </div>
+        <pre><span class="ht">&lt;body&gt;</span>
+  <span class="ht">&lt;a</span> <span class="ha">href</span>=<span class="hs">"https://www.google.com"</span><span class="ht">&gt;</span><span class="hv">คลิกที่นี่เพื่อไปที่ Google</span><span class="ht">&lt;/a&gt;</span>
+<span class="ht">&lt;/body&gt;</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-top">▶ ผลลัพธ์ที่แสดงในเบราว์เซอร์</div>
+        <div class="output-content">
+          <a href="https://www.google.com" target="_blank">คลิกที่นี่เพื่อไปที่ Google</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3: <br> -->
+  <div class="tag-card c3">
+    <div class="card-header">
+      <div class="card-num">3</div>
+      <h3>&lt;br&gt;</h3>
+      <span class="tag-desc">Line Break Tag</span>
+    </div>
+    <div class="card-body">
+      <div class="purpose">
+        <div class="label">หน้าที่</div>
+        <p>ใช้สำหรับ <strong>"ขึ้นบรรทัดใหม่"</strong> โดยที่ยังอยู่ในย่อหน้าเดิม (ไม่เว้นระยะห่างเหมือนการใช้ &lt;p&gt;) แท็กนี้เป็น <strong>Empty Tag</strong> คือไม่มีแท็กปิด</p>
+      </div>
+      <div class="code-block">
+        <div class="code-top">
+          <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+          <span>AS2.html</span>
+        </div>
+        <pre><span class="ht">&lt;body&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="hv">มหาวิทยาลัยศรีปทุม</span><span class="ht">&lt;br&gt;</span><span class="hv">วิทยาเขตบางเขน</span><span class="ht">&lt;/p&gt;</span>
+<span class="ht">&lt;/body&gt;</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-top">▶ ผลลัพธ์ที่แสดงในเบราว์เซอร์</div>
+        <div class="output-content">
+          <p>มหาวิทยาลัยศรีปทุม<br>วิทยาเขตบางเขน</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4: <i> -->
+  <div class="tag-card c4">
+    <div class="card-header">
+      <div class="card-num">4</div>
+      <h3>&lt;i&gt;</h3>
+      <span class="tag-desc">Italic Tag</span>
+    </div>
+    <div class="card-body">
+      <div class="purpose">
+        <div class="label">หน้าที่</div>
+        <p>ใช้สำหรับทำข้อความให้เป็น <strong>"ตัวเอียง"</strong> เพื่อเน้นคำศัพท์ ชื่อเฉพาะ หรือประโยคที่ต้องการความแตกต่างจากข้อความปกติ</p>
+      </div>
+      <div class="code-block">
+        <div class="code-top">
+          <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+          <span>AS2.html</span>
+        </div>
+        <pre><span class="ht">&lt;body&gt;</span>
+  <span class="ht">&lt;p&gt;</span><span class="hv">ภาษา HTML ย่อมาจาก </span><span class="ht">&lt;i&gt;</span><span class="hv">HyperText Markup Language</span><span class="ht">&lt;/i&gt;&lt;/p&gt;</span>
+<span class="ht">&lt;/body&gt;</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-top">▶ ผลลัพธ์ที่แสดงในเบราว์เซอร์</div>
+        <div class="output-content">
+          <p>ภาษา HTML ย่อมาจาก <i>HyperText Markup Language</i></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5: Comment -->
+  <div class="tag-card c5">
+    <div class="card-header">
+      <div class="card-num">5</div>
+      <h3>&lt;!-- Comment --&gt;</h3>
+      <span class="tag-desc">Comment Tag</span>
+    </div>
+    <div class="card-body">
+      <div class="purpose">
+        <div class="label">หน้าที่</div>
+        <p>ใช้สำหรับ <strong>"เขียนคำอธิบาย"</strong> หรือหมายเหตุลงในโค้ด โดยข้อความในแท็กนี้จะไม่ถูกแสดงผลบนหน้าจอเบราว์เซอร์ มีประโยชน์มากในการเตือนความจำให้นักพัฒนาคนอื่นหรือตัวเอง</p>
+      </div>
+      <div class="code-block">
+        <div class="code-top">
+          <div class="dots"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div></div>
+          <span>AS2.html</span>
+        </div>
+        <pre><span class="ht">&lt;body&gt;</span>
+  <span class="hc">&lt;!-- นี่คือ comment จะไม่แสดงบนหน้าเว็บ --&gt;</span>
+  <span class="ht">&lt;nav&gt;</span>
+    <span class="ht">&lt;a</span> <span class="ha">href</span>=<span class="hs">"#"</span><span class="ht">&gt;</span><span class="hv">หน้าแรก</span><span class="ht">&lt;/a&gt;</span>
+  <span class="ht">&lt;/nav&gt;</span>
+<span class="ht">&lt;/body&gt;</span></pre>
+      </div>
+      <div class="output-box">
+        <div class="output-top">▶ ผลลัพธ์ที่แสดงในเบราว์เซอร์</div>
+        <div class="output-content">
+          <!-- นี่คือ comment จะไม่แสดงบนหน้าเว็บ -->
+          <nav><a href="#">หน้าแรก</a></nav>
+          <p style="color:#888;font-size:13px;margin-top:10px">* Comment จะมองไม่เห็นบนหน้าเว็บ แต่ดูได้ผ่าน View Source</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  ICT122 · LAB 2 · HTML Basic Tags · มหาวิทยาลัยศรีปทุม
+</footer>
+
+</body>
+</html>
